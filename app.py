@@ -1,20 +1,18 @@
 # Resume-IQ
 import streamlit as st
+import fitz  # PyMuPDF
 
-st.set_page_config(
-    page_title="ResumeIQ",
-    page_icon="📄",
-    layout="wide"
-)
-
+st.set_page_config(page_title="ResumeIQ", page_icon="📄")
 st.title("ResumeIQ")
-st.subheader("AI-Powered Resume Intelligence Platform")
+st.write("Upload your resume to extract its text.")
 
-st.write(
-    "Analyze your resume, discover skill gaps, "
-    "and find better job opportunities."
-)
+file = st.file_uploader("Upload resume (PDF)", type="pdf")
 
-st.success("Welcome to ResumeIQ!")
-
-st.info("Our AI-powered features are coming soon.")
+if file:
+    doc = fitz.open(stream=file.read(), filetype="pdf")
+    text = "".join(page.get_text() for page in doc)
+    if text.strip():
+        st.success("Resume read successfully!")
+        st.text_area("Extracted text", text, height=300)
+    else:
+        st.warning("No text found. This PDF may be a scanned image.")
