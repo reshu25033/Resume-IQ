@@ -1,5 +1,4 @@
 # Resume-IQ
-IQ Description AI-powered resume analysis and job matching platform built with Python.
 import streamlit as st
 
 st.set_page_config(
